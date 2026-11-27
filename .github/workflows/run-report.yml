@@ -1,0 +1,50 @@
+name: Run report
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: run-reports
+  cancel-in-progress: false
+jobs:
+  collect:
+    # Run reports only: bug reports and suggestions stay open for a person to read.
+    if: contains(github.event.issue.body, '### Run report') && contains(github.event.issue.body, 'OnBoard run v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and store the report
+        id: store
+        env:
+          BODY: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: python3 tools/collect.py
+      - name: Rebuild the times page
+        if: steps.store.outputs.ok == 'true'
+        run: |
+          python3 tools/build_times.py
+          python3 tools/leaderboards.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports TIMES.md times.json LEADERBOARDS.md docs
+          git diff --cached --quiet || git commit -m "Run report from issue #${{ github.event.issue.number }}"
+          git push
+      - name: Reply on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.store.outputs.ok }}
+          REASON: ${{ steps.store.outputs.reason }}
+          SUMMARY: ${{ steps.store.outputs.summary }}
+        run: |
+          gh label create run-report --repo "$GITHUB_REPOSITORY" --color 5319e7 --description "Run report from the OnBoard addon" 2>/dev/null || true
+          gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label run-report || true
+          if [ "$OK" = "true" ]; then
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Thanks! Report saved: $SUMMARY. See TIMES.md and LEADERBOARDS.md."
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+          else
+            gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --add-label invalid || true
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "This report couldn't be read ($REASON). Please paste it again from /onboard export, from the first line to the C line, and edit this issue."
+          fi

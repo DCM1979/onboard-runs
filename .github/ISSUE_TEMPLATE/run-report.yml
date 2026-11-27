@@ -1,0 +1,23 @@
+name: OnBoard run report
+description: Share your leveling times from the OnBoard addon.
+title: "Run report"
+labels: ["run-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In game, type `/onboard export` (or click OnBoard's stats bar), press Ctrl+C, and paste below.
+        Reports are anonymous unless you used `/onboard export named`.
+  - type: textarea
+    id: report
+    attributes:
+      label: Run report
+      description: Paste everything from "OnBoard run v1" to the last line starting with "C".
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Anything unusual about this run (heirlooms, boosts, group play, breaks).
