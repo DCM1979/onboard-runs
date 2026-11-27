@@ -1,6 +1,6 @@
 # OnBoard leveling times
 
-Built automatically from 0 run reports. Medians of active play time.
+Built automatically from 1 run reports. Medians of active play time.
 
 ## Time per level
 
