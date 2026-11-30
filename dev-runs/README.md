@@ -4,5 +4,6 @@ The developer's own OnBoard SavedVariables, uploaded after play sessions by `too
 
 | Saved (UTC) | New guide steps | Folder |
 |---|---|---|
+| 2026-11-30 12:37 | 103 | [2026-11-30_1237](2026-11-30_1237/SUMMARY.md) |
 | 2026-11-29 14:11 | 111 | [2026-11-29_1411](2026-11-29_1411/SUMMARY.md) |
 | 2026-11-28 14:08 | 96 | [2026-11-28_1408](2026-11-28_1408/SUMMARY.md) |
