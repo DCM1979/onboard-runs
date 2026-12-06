@@ -15,5 +15,5 @@ The leaderboards are also a website (GitHub Pages): turn it on once under Settin
 Deploy from a branch > main, /docs. The bot rebuilds docs/index.html with every accepted report.
 
 **Bugs and ideas** go in the same repo: [report a bug](../../issues/new?template=bug.yml) or
-[suggest something](../../issues/new?template=suggestion.yml). OnBoard's settings have a button that copies the link
+[request a feature](../../issues/new?template=feature-request.yml). OnBoard's settings have a button that copies the link
 and your version info. The bot never touches these; only run reports are processed and closed.
