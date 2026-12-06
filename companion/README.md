@@ -5,8 +5,8 @@ A free, optional Windows app for the OnBoard addon. It sends the reports you mak
 
 ## Download
 
-**[OnBoardCompanion.exe](OnBoardCompanion.exe?raw=true)** (Windows 10/11, 7 MB). Version 0.1.0.
-SHA-256: `00c84f31e7a8a7f8f6e872b3c11f564f7a8a16dde7f267a37908e99b402feddf`
+**[OnBoardCompanion.exe](OnBoardCompanion.exe?raw=true)** (Windows 10/11, 7 MB). Version 0.1.1.
+SHA-256: `c9cc5f6f14e370ec2546670aed00e159008e06b897debd839e1ae12590ccee0a`
 
 1. Download it and put it anywhere (for example your Documents folder), then double-click it.
 2. Windows may say "Windows protected your PC" because the app isn't code-signed yet: click **More info**, then **Run anyway**.
